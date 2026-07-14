@@ -112,11 +112,17 @@ rather than decorative.
 
 ## Current status
 
-**M0 complete.** `LibraryLending.slnx` created with 4 projects
+**M0 and M1 complete.** M0: `LibraryLending.slnx` created with 4 projects
 (`LibraryLending.Domain/Application/Infrastructure/Api`), project references
 wired inward (Api → Application, Infrastructure; Application/Infrastructure →
 Domain; Domain → nothing), template files removed, git initialized with
 `.gitignore`, `master`/`development` branches pushed to
-`https://github.com/avishkakavindu/library-lending.git`. Next action is M1:
-domain model (`Book`, `Member`, `Loan` entities, value objects, checkout
-invariant, domain event).
+`https://github.com/avishkakavindu/library-lending.git`. M1: `Book`, `Member`,
+`Loan` entities added in `LibraryLending.Domain/Entities`; `Isbn` value object
+in `LibraryLending.Domain/ValueObjects` (validates length, immutable, private
+constructor + `Create` factory); `Book.CheckOut()`/`Return()` enforce the
+"can't check out twice" invariant via private setters; `Loan.Create` factory
+computes due date and enforces creation-time validity; `BookCheckedOutEvent`
+in `LibraryLending.Domain/Events` raised from `Book.CheckOut()`. Next action
+is M2: Application layer (install MediatR, add commands/queries and their
+handlers).

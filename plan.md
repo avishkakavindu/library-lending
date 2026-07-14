@@ -112,6 +112,11 @@ rather than decorative.
 
 ## Current status
 
-**Not started.** This plan and `CLAUDE.md` were just created. Next action is
-M0, step 1 (delete existing empty project files, then create the new solution
-in Visual Studio).
+**M0 complete.** `LibraryLending.slnx` created with 4 projects
+(`LibraryLending.Domain/Application/Infrastructure/Api`), project references
+wired inward (Api → Application, Infrastructure; Application/Infrastructure →
+Domain; Domain → nothing), template files removed, git initialized with
+`.gitignore`, `master`/`development` branches pushed to
+`https://github.com/avishkakavindu/library-lending.git`. Next action is M1:
+domain model (`Book`, `Member`, `Loan` entities, value objects, checkout
+invariant, domain event).

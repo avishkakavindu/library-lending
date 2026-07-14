@@ -3,6 +3,7 @@
     public class Loan
     {
         private const int LoanPeriodDays = 14; // Loan period of 14 days
+        public Guid Id { get; }
         public Guid BookId { get; }
         public Guid MemberId { get; }
         public DateTime CheckedOutAtUtc { get; }
@@ -11,8 +12,9 @@
 
         public bool IsReturned => ReturnedAtUtc.HasValue;
 
-        private Loan(Guid bookId, Guid memberId, DateTime checkedOutAtUtc, DateTime dueAtUtc)
+        private Loan(Guid id, Guid bookId, Guid memberId, DateTime checkedOutAtUtc, DateTime dueAtUtc)
         {
+            Id = id;
             BookId = bookId;
             MemberId = memberId;
             CheckedOutAtUtc = checkedOutAtUtc;
@@ -23,7 +25,7 @@
         {
             var checkedOutAtUtc = DateTime.UtcNow;
             var dueAtUtc = checkedOutAtUtc.AddDays(LoanPeriodDays);
-            return new Loan(bookId, memberId, checkedOutAtUtc, dueAtUtc);
+            return new Loan(Guid.NewGuid(), bookId, memberId, checkedOutAtUtc, dueAtUtc);
         }
 
         public void MarkAsReturned() { 

@@ -112,17 +112,31 @@ rather than decorative.
 
 ## Current status
 
-**M0 and M1 complete.** M0: `LibraryLending.slnx` created with 4 projects
+**M0, M1, and M2 complete.** M0: `LibraryLending.slnx` created with 4 projects
 (`LibraryLending.Domain/Application/Infrastructure/Api`), project references
 wired inward (Api → Application, Infrastructure; Application/Infrastructure →
 Domain; Domain → nothing), template files removed, git initialized with
-`.gitignore`, `master`/`development` branches pushed to
-`https://github.com/avishkakavindu/library-lending.git`. M1: `Book`, `Member`,
-`Loan` entities added in `LibraryLending.Domain/Entities`; `Isbn` value object
-in `LibraryLending.Domain/ValueObjects` (validates length, immutable, private
+`.gitignore`, `master`/`development` branches created (push pending - see
+note below). M1: `Book`, `Member`, `Loan` entities added in
+`LibraryLending.Domain/Entities`; `Isbn` value object in
+`LibraryLending.Domain/ValueObjects` (validates length, immutable, private
 constructor + `Create` factory); `Book.CheckOut()`/`Return()` enforce the
 "can't check out twice" invariant via private setters; `Loan.Create` factory
 computes due date and enforces creation-time validity; `BookCheckedOutEvent`
-in `LibraryLending.Domain/Events` raised from `Book.CheckOut()`. Next action
-is M2: Application layer (install MediatR, add commands/queries and their
-handlers).
+in `LibraryLending.Domain/Events` raised from `Book.CheckOut()`. M2: MediatR
+installed in `Application`/`Api`, registered in `Program.cs` via
+`ApplicationAssemblyMarker`; repository interfaces (`IBookRepository`,
+`IMemberRepository`, `ILoanRepository`, `IUnitOfWork`) defined in
+`LibraryLending.Domain/Repositories` as ports for M4's EF Core
+implementations; commands `CheckOutBookCommand`, `ReturnBookCommand`,
+`RegisterMemberCommand` and queries `GetMemberLoansQuery`,
+`GetOverdueLoansQuery` added under `LibraryLending.Application/Commands` and
+`/Queries`, each with a thin handler delegating invariants to the domain
+entities. Note: handlers can't execute end-to-end yet since no concrete
+repository implementations are registered in DI - that lands in M4. Next
+action is M3: FluentValidation + MediatR pipeline behavior.
+
+**Outstanding:** local commits are ahead of `origin` on both `master` and
+`development` - a `git push` failed with a 403 (repo authenticated as
+`econ-dev-avishka`, which lacks write access to
+`avishkakavindu/library-lending`). Needs credential fix before next push.

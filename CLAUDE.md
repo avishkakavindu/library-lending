@@ -22,6 +22,8 @@ A learning project for a complete .NET Core beginner. Building a small
   unprompted.
 - Follow the milestone order in `plan.md` (M0 → M5). Don't skip ahead or
   introduce scope (e.g. reservations, fines) that plan explicitly deferred.
+- Never add "Co-Authored-By: Claude" (or any Claude/Anthropic attribution) to
+  commit messages or any document in this repo.
 
 ## Current state
 

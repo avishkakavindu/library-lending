@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LibraryLending.Api/LibraryLending.Api.csproj" />
+  <Project Path="LibraryLending.Application/LibraryLending.Application.csproj" />
+  <Project Path="LibraryLending.Domain/LibraryLending.Domain.csproj" />
+  <Project Path="LibraryLending.Infrastructure/LibraryLending.Infrastructure.csproj" />
+</Solution>

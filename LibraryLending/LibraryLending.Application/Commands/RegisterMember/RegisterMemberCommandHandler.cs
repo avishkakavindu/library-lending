@@ -21,6 +21,6 @@ namespace LibraryLending.Application.Commands.RegisterMember
             _memberRepository.Add(member);
             await _unitOfWork.SaveChangeAsync(cancellationToken);
             return member.Id;
-        }>
+        }
     }
 }
